@@ -1,0 +1,303 @@
+:root {
+    --bg-color: #1a1a24;
+    --panel-bg: #2a2a35;
+    --text-main: #e0e0e0;
+    --text-dim: #999;
+    --accent: #d4af37; /* 金色 */
+    --accent-hover: #f1c40f;
+    --btn-bg: #3a3a4a;
+    --btn-hover: #4a4a5a;
+    --danger: #e74c3c;
+    --log-bg: #111118;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--panel-bg);
+    padding-bottom: 15px;
+}
+
+header h1 {
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.game-area {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.panel {
+    background-color: var(--panel-bg);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.panel h2 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    color: var(--accent);
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+}
+
+.column-left {
+    flex: 1;
+    min-width: 250px;
+}
+
+.column-center {
+    flex: 2;
+    min-width: 300px;
+}
+
+.column-right {
+    flex: 1;
+    min-width: 280px;
+}
+
+/* 资源文字 */
+.resource-group, .stats-group {
+    margin-bottom: 15px;
+}
+
+.resource-group p, .stats-group p {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.rate-text {
+    font-size: 0.9rem !important;
+    color: var(--text-dim);
+    font-weight: normal !important;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #444;
+    margin: 15px 0;
+}
+
+/* 按钮样式 */
+button {
+    background-color: var(--btn-bg);
+    color: var(--text-main);
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+button:hover {
+    background-color: var(--btn-hover);
+    border-color: var(--accent-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #555;
+}
+
+.action-btn {
+    background-color: #2c3e50;
+    font-size: 1.2rem;
+    padding: 20px;
+    font-weight: bold;
+    border-color: var(--accent);
+}
+
+.action-btn:hover:not(:disabled) {
+    background-color: #34495e;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.shop-btn {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.shop-btn small {
+    color: var(--text-dim);
+}
+
+.status-group { margin-top: 10px; }
+.status-list { list-style: none; padding-left: 0; }
+.status-list li { font-size: 0.9rem; margin-bottom: 3px; }
+
+.equipment-group { margin-top: 10px; }
+.small-btn { padding: 5px 10px; font-size: 0.9rem; margin-top: 5px; text-align: center; }
+
+/* 遭遇敌人面板 */
+.encounter-box {
+    background-color: #21212c;
+    border: 2px solid #555;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.encounter-box.boss {
+    border-color: #e74c3c;
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.3);
+}
+
+.enemy-visual {
+    background-color: #111;
+    width: 120px;
+    height: 150px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+.enemy-info {
+    flex-grow: 1;
+}
+
+.enemy-info h3 {
+    margin: 0 0 5px 0;
+    color: #ff6b6b;
+}
+
+.enemy-info p {
+    margin: 0 0 5px 0;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+.hp-bar-container {
+    width: 100%;
+    height: 10px;
+    background-color: #333;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.hp-bar-fill {
+    height: 100%;
+    background-color: #e74c3c;
+    transition: width 0.2s ease;
+}
+
+.player-hp-bar {
+    background-color: #2ecc71;
+}
+
+.combat-btn {
+    background-color: #c0392b;
+    border-color: #e74c3c;
+}
+.combat-btn:hover {
+    background-color: #e74c3c;
+}
+
+/* 日志容器 */
+.log-container {
+    margin-top: 20px;
+    background-color: var(--log-bg);
+    border-radius: 4px;
+    padding: 10px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.log-container h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--text-dim);
+}
+
+#game-log {
+    list-style-type: none;
+    overflow-y: auto;
+    flex-grow: 1;
+    font-family: monospace;
+    font-size: 0.95rem;
+}
+
+#game-log li {
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #333;
+}
+
+.log-event { color: #aaa; }
+.log-gain { color: #2ecc71; }
+.log-upgrade { color: var(--accent); }
+.log-debuff { color: #e74c3c; }
+.log-loot { color: #3498db; font-weight: bold; }
+.log-damage { color: #e74c3c; font-style: italic; }
+
+.system-section {
+    margin-top: 30px;
+    border-top: 1px solid #444;
+    padding-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.danger {
+    background-color: #641e16;
+}
+.danger:hover {
+    background-color: var(--danger);
+    border-color: #fff;
+}
+
+/* 食材选择系统 */
+.selectable-list li {
+    cursor: pointer;
+    padding: 5px;
+    transition: background 0.2s;
+}
+.selectable-list li:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.selectable-list li.selected {
+    background-color: rgba(46, 204, 113, 0.3); /* Greenish tint */
+    border: 1px solid #2ecc71;
+    color: #fff;
+}
+
+.choice-area button {
+    padding: 15px;
+    font-size: 1.1rem;
+    border: 1px solid var(--accent);
+}

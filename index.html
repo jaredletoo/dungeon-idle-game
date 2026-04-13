@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深渊探险 - 文字挂机游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>深渊探险 (Abyssal Idle)</h1>
+        </header>
+
+        <div class="game-area">
+            <!-- 左侧：资源与属性 -->
+            <div class="panel column-left">
+                <h2>资源与属性</h2>
+                <div class="resource-group">
+                    <p>💰 金币: <span id="gold">0</span></p>
+                </div>
+                <div class="resource-group">
+                    <p>🔮 灵魂石: <span id="soul">0</span></p>
+                </div>
+                <hr>
+                <div class="stats-group">
+                    <p>❤️ 生命值: <span id="player-hp">100</span> / <span id="player-max-hp">100</span></p>
+                    <div class="hp-bar-container">
+                        <div id="player-hp-bar" class="hp-bar-fill player-hp-bar" style="width: 100%;"></div>
+                    </div>
+                    <p>⚔️ 攻击力: <span id="atk">1</span></p>
+                    <p>🛡️ 防御力: <span id="def">0</span></p>
+                    <p class="rate-text">深渊层数: <span id="depth">1</span> 层</p>
+                </div>
+                <hr>
+                <div class="equipment-group">
+                    <h3>背包道具 (点击选择食材)</h3>
+                    <ul id="inventory-list" class="status-list selectable-list">
+                        <li class="rate-text">无</li>
+                    </ul>
+                </div>
+                <hr>
+                <div class="equipment-group">
+                    <h3>当前武器</h3>
+                    <p id="current-weapon" style="color:var(--text-main); font-weight:bold;">新手木棍</p>
+                    <p id="weapon-desc" class="rate-text">攻击力 +0</p>
+                </div>
+                <hr>
+                <div class="status-group">
+                    <h3>当前状态 (Buff/Debuff)</h3>
+                    <ul id="status-list" class="status-list">
+                        <li class="rate-text">无</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 中间：主要动作与战斗 -->
+            <div class="panel column-center">
+                <h2>探索深渊</h2>
+                
+                <!-- 敌人展示区 -->
+                <div id="encounter-area" class="encounter-box" style="display:none;">
+                    <div class="enemy-visual">
+                        <!-- 立绘展示 -->
+                        <img id="enemy-img" src="" alt="Monster Sprite" style="max-width:100%; max-height:100%; object-fit:contain; display:none;">
+                        <span id="enemy-emoji" style="font-size:3rem;">👾</span>
+                    </div>
+                    <div class="enemy-info">
+                        <h3 id="enemy-name">史莱姆</h3>
+                        <p id="enemy-desc">Q弹的魔物。</p>
+                        <div class="hp-bar-container">
+                            <div id="enemy-hp-bar" class="hp-bar-fill" style="width: 100%;"></div>
+                        </div>
+                        <p><span id="enemy-hp">10</span> / <span id="enemy-max-hp">10</span> HP</p>
+                    </div>
+                </div>
+
+                <div id="explore-controls">
+                    <button id="btn-explore" class="action-btn">进入下一层空间 (点击探索)</button>
+                </div>
+
+                <!-- 战斗中按钮 (动态显示) -->
+                <div id="combat-controls" style="display:none;">
+                    <button id="btn-attack" class="action-btn combat-btn">⚔️ 攻击</button>
+                </div>
+                
+                <!-- 随机事件/奖励选择区域 -->
+                <div id="choice-area" style="display:none;">
+                    <h3 style="margin: 10px 0; color: var(--accent);">遭遇了随机事件！</h3>
+                    <div id="choice-container" style="display: flex; flex-direction: column; gap: 10px;">
+                        <!-- 按钮将通过JS动态生成 -->
+                    </div>
+                </div>
+
+                <div class="log-container">
+                    <h3>探险日志</h3>
+                    <ul id="game-log">
+                        <li>欢迎来到深渊，冒险者。点击上方按钮开始探索。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 右侧：升级与招募 -->
+            <div class="panel column-right">
+                <h2>酒馆与工坊</h2>
+                
+                <div class="upgrade-section">
+                    <h3>个人强化</h3>
+                    <button id="btn-upgrade-atk" class="shop-btn">
+                        强化攻击力 (+1 Atk)
+                        <br><small>费用: <span id="cost-atk">10</span> 金币</small>
+                    </button>
+                    <button id="btn-upgrade-def" class="shop-btn">
+                        强化防御力 (+1 Def)
+                        <br><small>费用: <span id="cost-def">15</span> 金币</small>
+                    </button>
+                    <button id="btn-upgrade-hp" class="shop-btn">
+                        强化最大HP (+10 HP)
+                        <br><small>费用: <span id="cost-hp">20</span> 金币</small>
+                    </button>
+                    <button id="btn-heal" class="shop-btn">
+                        喝治疗药水 (恢复50% HP)
+                        <br><small>费用: 100 金币</small>
+                    </button>
+                </div>
+
+                <div class="system-section">
+                    <button id="btn-save">保存游戏</button>
+                    <button id="btn-reset" class="danger">重置存档</button>
+                </div>
+                
+                <div class="cooking-section">
+                    <h3>料理工坊 (烹饪)</h3>
+                    <p class="rate-text" style="font-size:0.8rem;">背包里有食材吗？尝试把它们变成美味料理！</p>
+                    <button id="btn-cook" class="shop-btn">🍳 开始烹饪</button>
+                    <ul id="cooking-log" class="status-list" style="margin-top:5px; font-size:0.8rem; max-height: 100px; overflow-y:auto;">
+                        <!-- 料理记录 -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="monsters.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
