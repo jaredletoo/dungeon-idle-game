@@ -413,11 +413,6 @@ function attackEnemy() {
         defeatEnemy();
     }
 }
-    
-    if (currentEnemy.hp <= 0) {
-        defeatEnemy();
-    }
-}
 
 function playerDie() {
     addLog("你力竭倒下了！被部下抬回了地面修养...", 'log-damage');
